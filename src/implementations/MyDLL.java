@@ -22,7 +22,7 @@ public class MyDLL<E> implements ListADT<E> {
 
 	@Override
 	public Iterator<E> iterator() {
-		return new Iterator<E>(head);
+		return new MyDLLIterator<E>(head);
 	}
 
 	@Override
@@ -115,31 +115,6 @@ public class MyDLL<E> implements ListADT<E> {
 		
 		return unlink(getNode(index));
 		
-		
-		
-//		E ele = null;
-//	    if (index == 0) {
-//	        ele = head.getElement();
-//	        head = head.getNext(); 
-//	        if (head == null) {
-//	            tail = null; 
-//	        } else {
-//	            head.setPrev(null); 
-//	        }
-//	    } else if (index == size - 1) {
-//	        ele = tail.getElement();
-//	        tail = tail.getPrev(); 
-//	        tail.setNext(null);  
-//	    }  else {
-//	        MyDLLNode<E> target = getNode(index);
-//	        ele = target.getElement();
-//	        
-//	        MyDLLNode<E> prevNode = target.getPrev();
-//	        MyDLLNode<E> nextNode = target.getNext();
-//	        
-//	        prevNode.setNext(nextNode);
-//	        nextNode.setPrev(prevNode);
-//	    }
 	}
 
 	
@@ -267,7 +242,14 @@ public class MyDLL<E> implements ListADT<E> {
 		}
 		
 		return arr;
-    }	
+	}
+
+	
+
+	
+	
+	
+	
 	
 	
 	/**
@@ -336,6 +318,28 @@ public class MyDLL<E> implements ListADT<E> {
 		
 
 		
+	}
+	private class MyDLLIterator<T> implements Iterator<E> {
+		private MyDLLNode<E> current;
+
+		public MyDLLIterator(MyDLLNode<E> startNode) {
+			this.current = startNode;
+		}
+
+		@Override
+		public boolean hasNext() {
+			return current != null;
+		}
+
+		@Override
+		public E next() {
+			if (!hasNext()) {
+				throw new java.util.NoSuchElementException();
+			}
+			E data = current.getElement();
+			current = current.getNext();
+			return data;
+		}
 	}
 	
 }
